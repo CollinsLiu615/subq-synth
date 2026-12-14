@@ -1,15 +1,39 @@
-# SubQ Synth
+<p align="center">
+  <img src="public/logo.png" alt="SubQ Synth" width="96" />
+</p>
 
-> A long-context harness shaped around SubQ Savant: your whole repository in one request, one immutable context prefix, every follow-up cached.
+<h1 align="center">SubQ Synth</h1>
 
-**Version 0.3.25** · MIT License
+<p align="center">A long-context harness for SubQ Savant</p>
+<p align="center">整仓上下文 · 前缀稳定缓存 · 本地优先</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" /></a>
+  <img src="https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-blue.svg" alt="Platform" />
+  <img src="https://img.shields.io/badge/Web-Next.js%2016-000.svg" alt="Web" />
+  <img src="https://img.shields.io/badge/version-0.3.25-blue.svg" alt="version 0.3.25" />
+</p>
+
+<p align="center">
+  Eight Pixel · <a href="https://x.com/SankanJimei">@SankanJimei</a>
+</p>
+
+<p align="center">
+  <a href="https://x.com/SankanJimei">X</a> ·
+  <a href="https://space.bilibili.com/1968400182">Bilibili</a> ·
+  <a href="https://github.com/CollinsLiu615/">GitHub</a>
+</p>
 
 SubQ Synth is a local-first web harness for reading, auditing and questioning an entire codebase with [SubQ Savant](https://subq.ai). It is built on the two properties that make Savant different from a short-context model:
 
 1. **A 4M-token window.** The whole repository goes into a single request. No chunking, no embeddings, no vector store, no retrieval fallback. Cross-file questions stay cross-file.
 2. **Prefix prompt caching.** The serialized repository is assembled deterministically and reused byte-for-byte by every later question, so the expensive part of the prompt is paid once per session.
 
-Around those two properties it is a real product surface: the right-hand cards collapse to a single bar,  multiple persistent workspaces, a file-detail viewer, a per-turn reasoning drawer, English/Chinese UI, three themes, an opening animation, built-in skills (review, security, tests, explain, refactor) and capability plugins you can toggle in Settings, a repo map in every context, a ⌘K command palette, a local-first data layer, and a model menu that can point the same harness at SubQ or any other OpenAI-compatible endpoint.
+Around those two properties it is a real product surface: the right-hand cards collapse to a single bar, multiple persistent workspaces, a file-detail viewer, a per-turn reasoning drawer, English/Chinese UI, three themes, an opening animation, built-in skills (review, security, tests, explain, refactor) and capability plugins you can toggle in Settings, a repo map in every context, a ⌘K command palette, a local-first data layer, and a model menu that can point the same harness at SubQ or any other OpenAI-compatible endpoint.
+
+| Whole-repo context | Prefix-stable cache | Local-first tools |
+|---|---|---|
+| One request over the entire repository: no chunking, no embeddings, no retrieval. | Deterministic prefix, wire-exact replay, `prompt_cache_key`, visible cache ledger. | Approved writes with checkpoints and undo, git, command execution, subagents. |
 
 ## How Savant is used
 

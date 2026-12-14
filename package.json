@@ -41,6 +41,7 @@
     "eslint-config-next": "^16.5.1",
     "fake-indexeddb": "^6.2.9",
     "jsdom": "^31.0.1",
+    "playwright": "^1.66.0",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3"

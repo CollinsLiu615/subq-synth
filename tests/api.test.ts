@@ -417,6 +417,7 @@ let sessionGET: (request: Request) => Promise<Response>;
 let approvePOST: (request: Request) => Promise<Response>;
 let scanPOST: (request: Request) => Promise<Response>;
 let versionGET: (request: Request) => Promise<Response>;
+let pendingGET: (request: Request) => Promise<Response>;
 
 before(async () => {
   mock = await startMock();
@@ -429,6 +430,7 @@ before(async () => {
   ({ POST: approvePOST } = await import("../app/api/approve/route"));
   ({ POST: scanPOST } = await import("../app/api/scan/route"));
   ({ GET: versionGET } = await import("../app/api/version/route"));
+  ({ GET: pendingGET } = await import("../app/api/pending/route"));
 });
 
 after(
@@ -971,6 +973,33 @@ test("scanning a folder reads disk files with the same filters", async () => {
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
+});
+
+test("the pending endpoint returns complete recoverable approvals", async () => {
+  await chatPOST(
+    post("/api/chat", {
+      contextWithRules: "",
+      history: [],
+      question: "USE_WRITE",
+      rootPath: process.cwd(),
+      permission: "workspace",
+    }),
+  );
+  const response = await pendingGET(
+    new Request("http://localhost/api/pending", {
+      headers: { "x-synth-token": SESSION_TOKEN },
+    }),
+  );
+  assert.equal(response.status, 200);
+  const json = (await response.json()) as {
+    approvals: { id: string; writes: unknown[]; commands: unknown[] }[];
+  };
+  assert.ok(Array.isArray(json.approvals));
+  assert.ok(json.approvals.length > 0);
+  const approval = json.approvals[0];
+  assert.ok(Array.isArray(approval.writes));
+  // The UI indexes commands: an omitted field used to crash the page.
+  assert.ok(Array.isArray(approval.commands));
 });
 
 test("an approval cannot be moved to a different root", async () => {

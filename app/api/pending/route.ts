@@ -24,6 +24,12 @@ export async function GET(request: Request) {
       diff,
       existed,
     })),
+    commands: entry.commands.map(({ callId, program, args, cwd }) => ({
+      callId,
+      program,
+      args,
+      cwd,
+    })),
   }));
   return NextResponse.json({ approvals });
 }

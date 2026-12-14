@@ -359,7 +359,7 @@ export function ChatPanel({ onManageModels }: { onManageModels: () => void }) {
                   <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-[var(--warn)]" />
                   <span className="min-w-0 flex-1 text-[12px] text-[var(--warn)]">
                     {t("chat.approvalNeeded", {
-                      count: approval.writes.length + approval.commands.length,
+                      count: approval.writes.length + (approval.commands?.length ?? 0),
                     })}
                   </span>
                   <button
@@ -386,7 +386,7 @@ export function ChatPanel({ onManageModels }: { onManageModels: () => void }) {
                       {write.name} · {write.path}
                     </span>
                   ))}
-                  {approval.commands.map((command) => (
+                  {(approval.commands ?? []).map((command) => (
                     <span
                       key={command.callId}
                       className="max-w-full truncate border border-[var(--line)] px-1.5 py-0.5"
@@ -819,7 +819,7 @@ const MessageBubble = memo(function MessageBubble({
                 {t("chat.approvalNeeded", {
                   count:
                     message.pendingApproval.writes.length +
-                    message.pendingApproval.commands.length,
+                    (message.pendingApproval.commands?.length ?? 0),
                 })}
               </span>
               <button
@@ -842,7 +842,7 @@ const MessageBubble = memo(function MessageBubble({
                           hunks,
                         };
                       }),
-                      ...message.pendingApproval!.commands.map((command) => ({
+                      ...(message.pendingApproval!.commands ?? []).map((command) => ({
                         callId: command.callId,
                         approved: choiceFor(command.callId),
                       })),
@@ -924,7 +924,7 @@ const MessageBubble = memo(function MessageBubble({
                   </div>
                 </details>
               ))}
-              {message.pendingApproval.commands.map((command) => (
+              {(message.pendingApproval.commands ?? []).map((command) => (
                 <div
                   key={command.callId}
                   className="flex items-center gap-1.5 border border-[var(--line)] bg-[var(--panel-2)] px-2 py-1 font-mono text-[11px] text-[var(--faint)]"
