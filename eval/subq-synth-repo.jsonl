@@ -1,0 +1,10 @@
+{"id":"q-prefix","question":"Which module assembles the byte-stable message prefix shared by synthesis and chat, and what is the first message in that prefix?","answerContains":["messages.ts","system"]}
+{"id":"q-idb","question":"After the IndexedDB split, which object store holds the large serialized context?","answerContains":["workspaceContext"]}
+{"id":"q-guard","question":"Which function guards every API route against cross-site requests, and which file is it defined in?","answerContains":["guardLocalRequest","guard.ts"]}
+{"id":"q-pending","question":"When the model calls write_file, which module stores the proposal and the wire state until the user approves it?","answerContains":["pending.ts"]}
+{"id":"q-permission","question":"What is the default permission mode, and what can the model do in it?","answerContains":["workspace"]}
+{"id":"q-fingerprint","question":"Which exported function computes the fingerprint of the full cached prefix (system, context and priming)?","answerContains":["prefixFingerprint"]}
+{"id":"q-checkpoints","question":"Where are write checkpoints stored by default, and what are they used for?","answerContains":[".subq"]}
+{"id":"q-command","question":"Which tool runs programs, and what must happen before a command executes?","answerContains":["run_command","approv"]}
+{"id":"q-clamp","question":"Which function turns the planner's keep list into a selection that fits the token budget?","answerContains":["clampSelection"]}
+{"id":"q-sse","question":"Which module implements the server-sent-events helper used by the chat route?","answerContains":["sse.ts"]}
