@@ -11,12 +11,12 @@ test("docx is an accepted ingest format", () => {
 });
 
 test("extracts text from a real docx", async () => {
-  const buffer = await readFile("计划书.docx");
+  const buffer = await readFile("tests/fixtures/sample.docx");
   const arrayBuffer = buffer.buffer.slice(
     buffer.byteOffset,
     buffer.byteOffset + buffer.byteLength,
   ) as ArrayBuffer;
   const text = await docxToText(arrayBuffer);
-  assert.ok(text.length > 500);
+  assert.match(text, /Hello from a docx fixture/);
   assert.match(text, /SubQ/);
 });
