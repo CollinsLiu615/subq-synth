@@ -31,6 +31,38 @@ Around those two properties it is a real product surface: the right-hand cards c
 |---|---|---|
 | One request over the entire repository: no chunking, no embeddings, no retrieval. | Deterministic prefix, wire-exact replay, `prompt_cache_key`, visible cache ledger. | Approved writes with checkpoints and undo, git, command execution, subagents. |
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/report.png" alt="Synthesis report" width="860" />
+  <br />
+  <sub><b>Synthesis report</b> - architecture, entry points, risks and conventions from one request over the whole repository.</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/answer.png" alt="Answer with file references" width="860" />
+  <br />
+  <sub><b>Ask anything</b> - answers cite real paths, and every follow-up reuses the same cached prefix.</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/approval.png" alt="Write approval" width="860" />
+  <br />
+  <sub><b>Approval before writes</b> - the change waits for you, and every applied write has a checkpoint to undo.</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/chinese.png" alt="Chinese interface" width="860" />
+  <br />
+  <sub><b>Bilingual</b> - the whole interface switches between English and 中文.</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/paper.png" alt="Paper Ink theme" width="860" />
+  <br />
+  <sub><b>Three themes</b> - Deep Space, Paper Ink and Violet Hour.</sub>
+</p>
+
 ## How Savant is used
 
 - **Model:** `subq-savant-1.4` through the OpenAI-compatible SubQ API (`https://api.subq.ai/v1`), via the `openai` Node SDK.
