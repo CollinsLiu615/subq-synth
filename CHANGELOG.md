@@ -3,7 +3,7 @@
 All notable changes to SubQ Synth. The project follows a simple
 `Added / Changed / Fixed / Security` format per release.
 
-## 0.1.0 - 2026-12-13
+## 0.3.25 - 2026-12-14
 
 ### Added
 
@@ -43,3 +43,8 @@ All notable changes to SubQ Synth. The project follows a simple
 - Re-synthesis archives old conversations instead of deleting them.
 - Failed or cancelled turns are not replayed to the model.
 - Usage records keep their model id, so cost is attributed correctly.
+- Provider 400s name the rejected field; the request retries once without it.
+- Per-hunk write approval, permission-bound approvals and fail-closed checkpoints.
+- Built-in plugins can be toggled in Settings; the repo map, skills, plan mode,
+  web fetch, todos and subagents are all optional.
+- Sharded IndexedDB storage writes only what changed.

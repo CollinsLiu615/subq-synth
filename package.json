@@ -1,6 +1,6 @@
 {
   "name": "subq-synth",
-  "version": "0.1.0",
+  "version": "0.3.25",
   "private": true,
   "description": "A long-context harness built around SubQ Savant: whole-repo synthesis, prefix-stable prompt caching, local-first sessions.",
   "scripts": {

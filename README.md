@@ -2,6 +2,8 @@
 
 > A long-context harness shaped around SubQ Savant: your whole repository in one request, one immutable context prefix, every follow-up cached.
 
+**Version 0.3.25** · MIT License
+
 SubQ Synth is a local-first web harness for reading, auditing and questioning an entire codebase with [SubQ Savant](https://subq.ai). It is built on the two properties that make Savant different from a short-context model:
 
 1. **A 4M-token window.** The whole repository goes into a single request. No chunking, no embeddings, no vector store, no retrieval fallback. Cross-file questions stay cross-file.
