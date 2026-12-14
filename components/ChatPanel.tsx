@@ -40,7 +40,6 @@ import {
 import { localHeaders } from "@/lib/client-api";
 import { detectLanguage, extractSuggestedQuestions } from "@/lib/report";
 import { SKILLS } from "@/lib/skills";
-import { disabledToolNames } from "@/lib/plugins";
 import { useSynthStore } from "@/lib/store";
 import { useI18n } from "@/lib/use-i18n";
 import {
