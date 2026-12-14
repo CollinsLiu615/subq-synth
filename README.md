@@ -15,10 +15,6 @@
 </p>
 
 <p align="center">
-  Eight Pixel · <a href="https://x.com/SankanJimei">@SankanJimei</a>
-</p>
-
-<p align="center">
   <a href="https://x.com/SankanJimei">X</a> ·
   <a href="https://space.bilibili.com/1968400182">Bilibili</a> ·
   <a href="https://github.com/CollinsLiu615/">GitHub</a>
